@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnFashion - Toko Fashion Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1><span>On</span>Fashion</h1>
+            <p>Gaya Terkini Untukmu</p>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#produk">Produk</a></li>
+                <li><a href="#pesan">Pesan</a></li>
+                <li><a href="#wishlist">Wishlist</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        
+        <section id="home" class="hero">
+            <h2>Koleksi Musim Panas Terbaru</h2>
+            <p>Tampil trendi dan nyaman dengan koleksi pilihan terbaik kami.</p>
+        </section>
+
+        <section id="product" class="product-section">
+            <div class="carousel-wrapper">
+            <button class="nav-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+
+            <div class="product-container" id="slider">
+            <div class="product-card">
+                <img src="https://i.pinimg.com/originals/88/17/9e/88179ebe40fc19775c9dd2288e2d2cf6.jpg" alt="Kaos Polos">
+                <h3>Kaos Premium</h3>
+                <p>Rp 150.000</p>
+            </div>
+            <div class="product-card">
+                <img src="https://down-id.img.susercontent.com/file/id-11134207-7r98s-lujd5idcvz5dc7" alt="Jaket Denim">
+                <h3>Jaket Denim</h3>
+                <p>Rp 350.000</p>
+            </div>
+            <div class="product-card">
+                <img src="https://cf.shopee.co.id/file/d707b31eddbbc12f0cc4f08cde8ac468" alt="Celana Chino">
+                <h3>Celana Chino</h3>
+                <p>Rp 250.000</p>
+            </div>
+            <div class="product-card">
+                <img src="https://mms-images.out.customink.com/mms/images/catalog/styles/119700/catalog_detail_image_medium.jpg" alt="Hoodie">
+                <h3>Hoodie Zipper</h3>
+                <p>Rp 275.000</p>
+            </div>
+            <div class="product-card">
+                <img src="https://cf.shopee.co.id/file/349549afb7ce5ac59f1c883bebe57066" alt="Kemeja Flanel">
+                <h3>Kemeja Flanel</h3>
+                <p>Rp 185.000</p>
+            </div>
+            <div class="product-card">
+                <img src="https://down-id.img.susercontent.com/file/id-11134207-7qukz-lha23n6dw1cq56" alt="Sepatu Sneakers">
+                <h3>Sepatu Sneakers</h3>
+                <p>Rp 420.000</p>
+            </div>
+            <div class="product-card">
+                <img src="https://dream.shop/cdn/shop/files/Dream-Smile-Mask-MAIN2_5000x.png?v=1730743421" alt="Topeng Dream">
+                <h3>Topeng Dream</h3>
+                <p>Rp 596.000</p>
+            </div>
+            <div class="product-card">
+                <img src="https://down-id.img.susercontent.com/file/sg-11134201-23020-oxqf6nfuu2nv33" alt="Tas Ransel">
+                <h3>Tas Ransel</h3>
+                <p>Rp 299.000</p>
+            </div>
+            </div>
+
+            <button class="nav-btn next" onclick="moveSlide(1)">&#10095;</button>
+            </div>
+        </section>
+
+        <section class="container">
+            <header class="section-header">
+                <h1 class="title">Wishlist</h1>
+            </header>
+            
+            <button id="btnTambah" class="btn-add">+ Tambah Produk Acak</button>
+            
+            <div id="productGrid" class="product-grid">
+
+            </div>
+        </section>
+
+        <section id="pesan" class="order-form">
+            <h2>Form Pembelian Produk</h2>
+            <form id="purchaseForm" novalidate>
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap:</label>
+                    <input type="text" id="nama" name="nama" required placeholder="Masukkan nama lengkap">
+                    <span class="error-msg" id="error-nama"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required placeholder="contoh@mail.com">
+                    <span class="error-msg" id="error-email"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required placeholder="Masukkan password Anda">
+                    <span class="error-msg" id="error-password"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="productselect">Pilih Produk:</label>
+                    <select id="productselect" name="productselect">
+                        <option value="">-- Pilih Produk --</option>
+                        <option value="kaos">Kaos Premium</option>
+                        <option value="jaket">Jaket Denim</option>
+                        <option value="celana">Celana Chino</option>
+                        <option value="hoodie">Hoodie Zipper</option>
+                        <option value="kemeja">Kemeja Flanel</option>
+                        <option value="sepatu">Sepatu Sneakers</option>
+                        <option value="topeng">Topeng Dream</option>
+                        <option value="tas">Tas Ransel</option>
+                    </select>
+                    <span class="error-msg" id="error-product"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Jumlah:</label>
+                    <input type="number" id="amount" name="amount" min="1">
+                    <span class="error-msg" id="error-jumlah"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Metode Pembayaran:</label>
+                    <div class="radio-group">
+                        <input type="radio" id="tf" name="payment" value="transfer" checked>
+                        <label for="tf">Transfer Bank</label>
+                        <input type="radio" id="cod" name="payment" value="cod">
+                        <label for="cod">COD</label>
+                    </div>
+                </div>
+
+                <button type="submit">Konfirmasi Pesanan</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 OnFashion Fashion. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
